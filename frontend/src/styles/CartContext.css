@@ -1,0 +1,335 @@
+/* contexts/CartContext.css */
+
+/* ============================================
+   CARRINHO SIDEBAR GLOBAL
+   Funciona em todas as páginas
+   ============================================ */
+
+.cart-sidebar-global {
+  position: fixed;
+  inset: 0;
+  z-index: 9999; /* Acima de tudo */
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.cart-sidebar-global.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.cart-overlay-global {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.cart-content-global {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 450px;
+  background: #111111;
+  border-left: 3px solid #FFD700;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.cart-sidebar-global.open .cart-content-global {
+  transform: translateX(0);
+}
+
+.cart-header-global {
+  padding: 1.5rem;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0a0a0a;
+}
+
+.cart-header-global h3 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #FFD700;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.close-cart-global {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+}
+
+.close-cart-global:hover {
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.1);
+  transform: rotate(90deg);
+}
+
+.cart-items-global {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+}
+
+.empty-cart-global {
+  text-align: center;
+  padding: 4rem 0;
+  color: #888;
+}
+
+.empty-cart-global p {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.empty-cart-global button {
+  background: transparent;
+  border: 2px solid #FFD700;
+  color: #FFD700;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.empty-cart-global button:hover {
+  background: #FFD700;
+  color: #0a0a0a;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.cart-item-global {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #333;
+  position: relative;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cart-item-global img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid #333;
+  border-radius: 4px;
+  transition: border-color 0.3s ease;
+}
+
+.cart-item-global:hover img {
+  border-color: #FFD700;
+}
+
+.item-details-global {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-details-global h4 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem 0;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-details-global p {
+  color: #FFD700;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem 0;
+}
+
+.quantity-controls-global {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quantity-controls-global button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #333;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity-controls-global button:hover {
+  border-color: #FFD700;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.quantity-controls-global span {
+  font-weight: 700;
+  min-width: 30px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.remove-btn-global {
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.remove-btn-global:hover {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+  transform: rotate(90deg);
+}
+
+.cart-footer-global {
+  padding: 1.5rem;
+  border-top: 3px solid #FFD700;
+  background: #0a0a0a;
+}
+
+.cart-subtotal-global, .cart-shipping-global {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  color: #888;
+}
+
+.cart-total-global {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+  font-size: 1.3rem;
+}
+
+.cart-total-global span:first-child {
+  color: #888;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cart-total-global span:last-child {
+  color: #FFD700;
+  font-weight: 900;
+  font-size: 1.6rem;
+}
+
+.checkout-btn-global {
+  width: 100%;
+  background: #FFD700;
+  color: #0a0a0a;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.checkout-btn-global::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.checkout-btn-global:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.checkout-btn-global:hover::before {
+  left: 100%;
+}
+
+.continue-btn-global {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #333;
+  color: #888;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.continue-btn-global:hover {
+  border-color: #FFD700;
+  color: #FFD700;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .cart-content-global {
+    max-width: 100%;
+  }
+}

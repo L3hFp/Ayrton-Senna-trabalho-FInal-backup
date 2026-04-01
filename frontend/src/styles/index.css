@@ -1,0 +1,160 @@
+/* ---- base ---- */
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #050505 0%, #0b0b0b 100%);
+  color: #eee;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* navbar */
+.topnav, nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 32px;
+  background: linear-gradient(90deg, #009c3b 0%, #ffdf00 100%);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.topnav a, nav a, .topnav a, .buy-link {
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.topnav a:hover, nav a:hover {
+  color: #ffffff;
+}
+
+/* Especial - botão comprar (destaque) */
+.buy-link {
+  margin-left: auto;
+  background: #ffdf00;
+  border: 2px solid #002f6c;
+}
+
+/* container */
+.container {
+  padding: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* hero */
+.hero {
+  height: 70vh;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/8/8f/Ayrton_Senna_1991_USA.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,156,59,0.55), rgba(0,0,0,0.85));
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  color: #ffdf00;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #fff;
+  font-size: 20px;
+  margin-top: 6px;
+}
+
+/* card */
+.card {
+  background: #0f0f0f;
+  border-left: 6px solid #ffdf00;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+
+/* timeline */
+.timeline {
+  margin-top: 20px;
+  position: relative;
+  padding-left: 30px;
+  border-left: 4px solid #ffdf00;
+}
+
+.timeline-item {
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  background-color: #009c3b;
+  border-radius: 50%;
+  border: 3px solid #ffdf00;
+}
+
+.timeline-year {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffdf00;
+}
+
+.timeline-content {
+  margin-top: 6px;
+  background: #111;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, #009c3b, #ffdf00);
+}
+
+.topnav a {
+  text-decoration: none;
+  font-weight: bold;
+  color: black;
+}
+
+.topnav a:hover {
+  color: #002f6c;
+}
+
+.buy-link {
+  margin-left: auto;
+  background: #ffdf00;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
