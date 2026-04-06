@@ -244,7 +244,7 @@ const products = [
   },
   {
     id: 15,
-    name: "Tênis Racing Senna",
+    name: "Luvas Senna",
     price: 459.90,
     category: "Vestuário",
     image: "https://kimi-web-img.moonshot.cn/img/fr1racewear.com/2ce9682e901d2c388f4bb1ecda4c6af12f1e167f.png",
@@ -252,12 +252,12 @@ const products = [
     badge: "Conforto",
     details: {
       escala: "33 ao 44 BR",
-      material: "Couro sintético, sola borracha",
+      material: "Couro sintético,",
       edicao: "Coleção lifestyle",
       licenca: "Senna Footwear",
-      inclui: "Caixa especial, 2 pares de cadarços"
+      inclui: "Caixa especial,"
     },
-    specs: ["Palmilha anatômica", "Respirável", "Design retrô"]
+    specs: [, "Respirável", "Design retrô"]
   },
   {
     id: 16,

@@ -93,7 +93,7 @@ const Legacy = () => {
       year: '1994',
       moment: 'Eternal Legacy',
       detail: 'Imola, May 1st - Forever remembered',
-      color: '#666'
+      color: '#e85e00'
     }
   ];
 
@@ -212,11 +212,25 @@ const Legacy = () => {
           </div>
         </div>
         <div className="tribute-visual">
-          <div className="eternal-flame">
-            <div className="flame-inner"></div>
-            <div className="flame-outer"></div>
+          {/* Fogo Eterno Melhorado */}
+          <div className="eternal-flame-container">
+            <div className="flame-glow"></div>
+            <div className="flames-wrapper">
+              <div className="flame-outer"></div>
+              <div className="flame-middle"></div>
+              <div className="flame-inner"></div>
+              <div className="flame-core"></div>
+              <div className="spark"></div>
+              <div className="spark"></div>
+              <div className="spark"></div>
+              <div className="spark"></div>
+              <div className="spark"></div>
+              <div className="spark"></div>
+            </div>
+            <div className="flame-base-structure">
+              <span className="flame-base-text">S12</span>
+            </div>
           </div>
-          <div className="flame-base">S12</div>
         </div>
       </section>
 

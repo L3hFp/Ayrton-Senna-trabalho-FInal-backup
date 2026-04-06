@@ -187,47 +187,51 @@ const Navbar = () => {
               <div className="logo-shine"></div>
             </Link>
 
-            {/* ==================== MENU DESKTOP ==================== */}
-            <ul className="navbar-menu-desktop">
-              {navStructure.map((item, index) => (
-                <li 
-                  key={item.path}
-                  className={`menu-item ${isActive(item.path) ? 'active' : ''} ${item.dropdown ? 'has-dropdown' : ''}`}
-                  onMouseEnter={() => item.dropdown && handleDropdownEnter(index)}
-                  onMouseLeave={handleDropdownLeave}
-                >
-                  <Link to={item.path} className="menu-link">
-                    <span className="link-number">{item.number}</span>
-                    <span className="link-text">{item.name}</span>
-                    {item.dropdown && (
-                      <svg className="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <polyline points="6 9 12 15 18 9"/>
-                      </svg>
-                    )}
-                    <span className="link-indicator"></span>
-                  </Link>
+{/* ==================== MENU DESKTOP ==================== */}
+<ul className="navbar-menu-desktop">
+  {navStructure.map((item, index) => (
+    <li 
+      key={item.path}
+      className={`menu-item ${isActive(item.path) ? 'active' : ''} ${item.dropdown ? 'has-dropdown' : ''}`}
+      onMouseEnter={() => item.dropdown && handleDropdownEnter(index)}
+      onMouseLeave={handleDropdownLeave}
+    >
+      <Link to={item.path} className="menu-link">
+        <span className="link-number">{item.number}</span>
+        <span className="link-text">{item.name}</span>
+        {item.dropdown && (
+          <svg className="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        )}
+        <span className="link-indicator"></span>
+      </Link>
 
-                  {/* Dropdown Menu */}
-                  {item.dropdown && activeDropdown === index && (
-                    <div className="dropdown-menu">
-                      <div className="dropdown-arrow-up"></div>
-                      <ul className="dropdown-list">
-                        {item.dropdown.map((subItem) => (
-                          <li key={subItem.path}>
-                            <Link 
-                              to={subItem.path} 
-                              className={`dropdown-link ${location.pathname === subItem.path ? 'active' : ''}`}
-                            >
-                              {subItem.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
+      {/* Dropdown Menu - CORRIGIDO */}
+      {item.dropdown && (
+        <div 
+          className={`dropdown-menu ${activeDropdown === index ? 'show' : ''}`}
+          onMouseEnter={() => setActiveDropdown(index)}
+          onMouseLeave={() => setActiveDropdown(null)}
+        >
+          <div className="dropdown-arrow-up"></div>
+          <ul className="dropdown-list">
+            {item.dropdown.map((subItem) => (
+              <li key={subItem.path}>
+                <Link 
+                  to={subItem.path} 
+                  className={`dropdown-link ${location.pathname === subItem.path ? 'active' : ''}`}
+                >
+                  {subItem.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </li>
+  ))}
+</ul>
 
             {/* ==================== AÇÕES DIREITA ==================== */}
             <div className="navbar-actions">
